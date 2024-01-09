@@ -26,7 +26,7 @@ I'm using Trinity's PacBio HiFi reads for the Cornus Florida 'Cherokee Brave' ge
         -c 140 \ #specifies syncmer coverage threshold(5*28x coverage)
         -t 20 \ #threads
         --nhmmscan /lustre/isaac/proj/UTK0032/sniece/oatk/hmm_annotation \ #path to nhmmscan exe$
-        -m embryophyta_mito.fam \ #specifies mt gene profile database, where program parses mt g$
+        -m /lustre/isaac/proj/UTK0032/sniece/oatk/OatkDB/v20230210/angiosperm_mito.fam \ #specifies mt gene profile database, where program parses mt g$
         -o cf_cher_brave \ #output file name
         CherBrave_Run1_m64310e_211208_183918.fastq.gz CherBrave_Run2_m54334Ue_211217_062947.fast$
 ```        
