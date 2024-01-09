@@ -8,5 +8,27 @@ I'm using Trinity's PacBio HiFi reads for the Cornus Florida 'Cherokee Brave' ge
 * `run_oatk.qsh`
 
 
+```
+#!/bin/bash
+#SBATCH --job-name=oatk
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+/lustre/isaac/proj/UTK0032/sniece/oatk/oatk \
+        -k 1001 \ #specifies the syncmer size (default)
+        -c 140 \ #specifies syncmer coverage threshold(5*28x coverage)
+        -t 20 \ #threads
+        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/oatk/hmm_annotation \ #path to nhmmscan exe$
+        -m embryophyta_mito.fam \ #specifies mt gene profile database, where program parses mt g$
+        -o cf_cher_brave \ #output file name
+        CherBrave_Run1_m64310e_211208_183918.fastq.gz CherBrave_Run2_m54334Ue_211217_062947.fast$
+```        
 
 
