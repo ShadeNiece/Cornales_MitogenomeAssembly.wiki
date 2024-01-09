@@ -30,5 +30,3 @@ I'm using Trinity's PacBio HiFi reads for the Cornus Florida 'Cherokee Brave' ge
         -o cf_cher_brave \ #output file name
         CherBrave_Run1_m64310e_211208_183918.fastq.gz CherBrave_Run2_m54334Ue_211217_062947.fast$
 ```        
-
-
