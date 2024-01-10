@@ -7,7 +7,8 @@ singularity exec mitohifi.sif mitohifi.py
 This above code will install mitohifi and will give list of usage to verify installation
 
 ## Run MitoHiFi
-if in any other directory other than where mitohifi is installed, you have to specify the path to mitohifi
+* If in any other directory other than where mitohifi is installed, you have to specify the path to mitohifi
+### Get reference mitochondrial genome to use for running MitoHiFi
 ```
 mdir Reference
 #!/bin/bash
@@ -27,4 +28,24 @@ singularity exec mitohifi.sif \
                 --species "Cornus florida" \
                 --outfolder /lustre/isaac/proj/UTK0032/sniece/MitoHiFi/Reference \
                 --min_length 500000
+```
+* MitoHiFi requires a complete and annotated mitochondrial genome. The closest-related complete, annotated mt genome to Cornus Florida is for Hancornia speciosa. More info about this genome can be found [here](https://www.ncbi.nlm.nih.gov/nuccore/OR882848.1/).
+### Run MitoHiFi
+* I looked at the mitochondrial genomes in Lamiids and Ericales (both asteroids like Cornales) and their mt genomes ranged ~600Kb-800Kb, so I chose a lower minimum threshold of 500Kb since nobody knows how large mitochondrial genomes are for Cornales, specifically Cornus florida. This corresponds to the -c flag.
+```
+#!/bin/bash
+#SBATCH --job-name=mitohifi_reference
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=2:30:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+singularity exec mitohifi.sif \
+        findMitoReference.py \
+                --species "Cornus florida" \
 ```
