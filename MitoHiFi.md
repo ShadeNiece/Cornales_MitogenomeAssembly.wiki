@@ -1,4 +1,5 @@
 ## Installation
+MitoHiFi's documentation can be found on their [GitHub](https://github.com/marcelauliano/MitoHiFi). There are three ways you can install, but I found that installing with singularity was the easiest one.
 ```
 singularity build mitohifi.sif docker://ghcr.io/marcelauliano/mitohifi:master
 singularity exec mitohifi.sif mitohifi.py
