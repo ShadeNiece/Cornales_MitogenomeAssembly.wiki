@@ -30,8 +30,8 @@ singularity exec mitohifi.sif \
                 --min_length 500000
 ```
 * MitoHiFi requires a complete and annotated mitochondrial genome. The closest-related complete, annotated mt genome to Cornus Florida is for Hancornia speciosa. More info about this genome can be found [here](https://www.ncbi.nlm.nih.gov/nuccore/OR882848.1/).
+* I looked at the mitochondrial genomes in Lamiids and Ericales (both asteroids like Cornales) and their mt genomes ranged ~600Kb-800Kb, so I chose a lower minimum threshold of 500Kb since nobody knows how large mitochondrial genomes are for Cornales, specifically Cornus florida. This corresponds to the --min_length flag.
 ### Run MitoHiFi
-* I looked at the mitochondrial genomes in Lamiids and Ericales (both asteroids like Cornales) and their mt genomes ranged ~600Kb-800Kb, so I chose a lower minimum threshold of 500Kb since nobody knows how large mitochondrial genomes are for Cornales, specifically Cornus florida. This corresponds to the -c flag.
 ```
 #!/bin/bash
 #SBATCH --job-name=mitohifi_reference
