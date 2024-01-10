@@ -8,3 +8,7 @@ This above code will install mitohifi and will give list of usage to verify inst
 
 ## Run MitoHiFi
 if in any other directory other than where mitohifi is installed, you have to specify the path to mitohifi
+```
+singularity exec mitohifi.sif findMitoReference.py --species "Cornus florida" --outfolder /lustre/isaac/proj/UTK0032/sniece/MitoHiFi --min_length 14000
+
+```
