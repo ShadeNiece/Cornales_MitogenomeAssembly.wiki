@@ -12,21 +12,41 @@ I'm using Trinity's PacBio HiFi reads for the Cornus Florida 'Cherokee Brave' ge
 #!/bin/bash
 #SBATCH --job-name=oatk
 #SBATCH --nodes=1
-#SBATCH --ntasks=20
-#SBATCH --mem=50G
+#SBATCH --ntasks=10
+#SBATCH --mem=150G
 #SBATCH -A ACF-UTK0032
 #SBATCH --partition=campus
 #SBATCH --qos=campus
-#SBATCH --time=24:00:00
+#SBATCH --time=2:30:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=lwy647@vols.utk.edu
 
-/lustre/isaac/proj/UTK0032/sniece/oatk/oatk \
-        -k 1001 \ #specifies the syncmer size (default)
-        -c 140 \ #specifies syncmer coverage threshold(5*28x coverage)
-        -t 20 \ #threads
-        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/oatk/hmm_annotation \ #path to nhmmscan exe$
-        -m /lustre/isaac/proj/UTK0032/sniece/oatk/OatkDB/v20230210/angiosperm_mito.fam \ #specifies mt gene profile database, where program parses mt g$
-        -o cf_cher_brave \ #output file name
-        CherBrave_Run1_m64310e_211208_183918.fastq.gz CherBrave_Run2_m54334Ue_211217_062947.fast$
-```        
+echo "Starting Step 1-HiFi Read Assembly" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/oatk/syncasm \
+        -k 1001 \
+        -c 720 \
+        -t 10 \
+        -o cf_cher_brave_c720 \
+        CherBrave_Run1_m64310e_211208_183918.fastq.gz \
+        CherBrave_Run2_m54334Ue_211217_062947.fastq.gz \
+        CherBrave_Run3_m54334Ue_220211_075016.fastq.gz \
+&& \
+echo "Starting Step 2-HMM Annotation" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/oatk/hmm_annotation \
+        -t 10 \
+        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/oatk/hmmer-3.4/src/nhmmscan \
+        -o cf_cher_brave_c720.annot_mito.txt \
+        /lustre/isaac/proj/UTK0032/sniece/oatk/OatkDB/v20230921/embryophyta_mito.fam \
+        cf_cher_brave_c720.utg.final.gfa \
+&& \
+echo "Starting Step 3-Mitochondrial Genome Extraction" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/oatk/pathfinder \
+        -m cf_cher_brave_c720.annot_mito.txt \
+        -o cf_cher_brave_c720 \
+        cf_cher_brave_c720.utg.final.gfa
+```
+
+* The c flag represents the ..., so in Trinity's raw data, it says that PAcBio coverage after the third run was 72 for haploid and 36 for diploid in addition to the 28x coverage. can do 5 to 10 times the coverage, so I tried: 140, 280, 360, and 720. Results in directories named `run_c140`,  `run_c280`, `run_c360`, `run_c720`       
