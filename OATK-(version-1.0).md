@@ -93,7 +93,7 @@ echo "Starting Step 2-HMM Annotation" \
 echo "Starting Step 3-Plastid Genome Extraction" \
 && \
 /lustre/isaac/proj/UTK0032/sniece/oatk/pathfinder \
-        -m cf_cher_brave_c140.annot_pltd.txt \
+        -p cf_cher_brave_c140.annot_pltd.txt \
         -o cf_cher_brave_c140 \
         cf_cher_brave_c140.utg.final.gfa
 ```
