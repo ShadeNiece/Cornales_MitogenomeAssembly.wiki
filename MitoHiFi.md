@@ -33,6 +33,7 @@ singularity exec mitohifi.sif \
                 --outfolder /lustre/isaac/proj/UTK0032/sniece/MitoHiFi/Reference \
                 --min_length 500000
 ```
+* This generated several files. The two most important ones mitohifi needs to run are: OR882848.1.fasta and OR882848.1.gb
 * MitoHiFi requires a complete and annotated mitochondrial genome. The closest-related complete, annotated mt genome to Cornus Florida is for Hancornia speciosa. More info about this genome can be found [here](https://www.ncbi.nlm.nih.gov/nuccore/OR882848.1/).
 * I looked at the mitochondrial genomes in Lamiids and Ericales (both asteroids like Cornales) and their mt genomes ranged ~600Kb-800Kb, so I chose a lower minimum threshold of 500Kb since nobody knows how large mitochondrial genomes are for Cornales, specifically Cornus florida. This corresponds to the --min_length flag.
 ### Run MitoHiFi
@@ -82,3 +83,22 @@ singularity exec mitohifi.sif \
                 -o 1 \
                 -a plant
 ```
+
+I gave this job 24 hours to run due to the large size of the input fasta file. I tried running in 2 hours previously and it timed out. In total, it took just over 6 hours to complete.
+* -o Organism genetic code following NCBI table (for
+                        mitogenome annotation)
+* -a specifies organism type. Can choose animal, plant, fungi
+
+### MitoHiFi Results
+Heads up: plant mitochondria have complex mitogenome that contain lots of repeat regions, which can be long. MitoHiFi doesn't handle this well (yet), but I still wanted to see what I got. There were a total of 70 mito contigs after mitohifi completed, including the final mitogenome. This results are completely expected for plants and mitohifi. The developer of mitohifi recommended manual curation after that-could probably blast the Contig sequences to see if mitochondrial results come back-if not, probably safe to say they could be tossed.
+
+Important files: 
+* contigs_stats.tsv
+* final_mitogenome.fasta
+* final_mitogenome.gb
+* final_mitogenome.coverage.png
+* final_mitogenome.annotation.png
+* coverage_plot.png
+* contigs_annotations.png
+
+
