@@ -53,7 +53,51 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
 
 
 ### Results
-I realized after running that I was supposed to specify a plastid flag during step 3 of OATK. The way it works is that OATK pulls out organelle genomes, you can't necessarily specify which one. So I pulled out chloroplast AND mitochondria... So I need to re-run the script and specify the plastid sequences so that I can have the chloroplasts annotated.
+I realized after running that I was supposed to specify a plastid flag during step 3 of OATK. The way it works is that OATK pulls out organelles so I think I need to run one run with mitochondria and one with plastids to see what I need to filter out. So I need to re-run the script and specify the plastid sequences so that I can have the chloroplasts annotated.
 
-### Re-Run OATK:
-       
+### Re-Run OATK for plastids to see if it helps with filtering:
+```
+nano run_oatk_plastid.qsh
+#!/bin/bash
+#SBATCH --job-name=oatk
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=150G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=2:30:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+echo "Starting Step 1-HiFi Read Assembly" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/oatk/syncasm \
+        -k 1001 \
+        -c 140 \
+        -t 10 \
+        -o cf_cher_brave_c140 \
+        CherBrave_Run1_m64310e_211208_183918.fastq.gz \
+        CherBrave_Run2_m54334Ue_211217_062947.fastq.gz \
+        CherBrave_Run3_m54334Ue_220211_075016.fastq.gz \
+&& \
+echo "Starting Step 2-HMM Annotation" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/oatk/hmm_annotation \
+        -t 10 \
+        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/oatk/hmmer-3.4/src/nhmmscan \
+        -o cf_cher_brave_c140.annot_pltd.txt\
+        /lustre/isaac/proj/UTK0032/sniece/oatk/OatkDB/v20230921/embryophyta_pltd.fam \
+        cf_cher_brave_c140.utg.final.gfa \
+&& \
+echo "Starting Step 3-Plastid Genome Extraction" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/oatk/pathfinder \
+        -m cf_cher_brave_c140.annot_pltd.txt \
+        -o cf_cher_brave_c140 \
+        cf_cher_brave_c140.utg.final.gfa
+```
+
+```
+sbatch run_oatk_plastid.qsh
+```
