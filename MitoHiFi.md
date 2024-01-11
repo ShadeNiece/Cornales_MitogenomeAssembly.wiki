@@ -11,6 +11,10 @@ This above code will install mitohifi and will give list of usage to verify inst
 ### Get reference mitochondrial genome to use for running MitoHiFi
 ```
 mdir Reference
+cd Reference
+```
+
+```
 #!/bin/bash
 #SBATCH --job-name=mitohifi_reference
 #SBATCH --nodes=1
