@@ -49,7 +49,7 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
         cf_cher_brave_c720.utg.final.gfa
 ```
 
-* The c flag represents the ..., so in Trinity's raw data, it says that PAcBio coverage after the third run was 72 for haploid and 36 for diploid in addition to the 28x coverage. can do 5 to 10 times the coverage, so I tried: 140, 280, 360, and 720. Results in directories named `run_c140`,  `run_c280`, `run_c360`, `run_c720`
+* The c flag represents the ..., so in Trinity's raw data, it says that PAcBio coverage after the third run was 72 for haploid and 36 for diploid in addition to the 28x coverage. can do 5 to 10 times the coverage, so I tried: 140, 280, 360, and 720. Results in directories named `run1`. `run2`, `run_c140`,  `run_c280`, `run_c360`, `run_c720`
 
 
 ### Results
