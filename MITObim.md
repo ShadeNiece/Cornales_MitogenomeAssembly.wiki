@@ -43,8 +43,9 @@ ln -s /lustre/isaac/proj/UTK0032/sniece/mitobim/MITObim/testdata1/Salpinus-mt-ge
 
 **3. Create a manifest file named `manifest.conf` specifying the parameters for your MIRA assembly.**
 ```
-nano manifest.conf
+#Run this directly in-line, so it creates the conf file. You can nano into it after to check that it was made.
 echo -e "\n#manifest file for basic mapping assembly with illumina data using MIRA 4\n\nproject = initial-mapping-testpool-to-Salpinus-mt\n\njob=genome,mapping,accurate\n\nparameters = -NW:mrnl=0 -AS:nop=1 SOLEXA_SETTINGS -CO:msr=no\n\nreadgroup\nis_reference\ndata = reference.fa\nstrain = Salpinus-mt-genome\n\nreadgroup = reads\ndata = reads.fastq\ntechnology = solexa\nstrain = testpool\n" > manifest.conf
+nano manifest.conf
 ```
 
 If you open the newly made configuration file, it should look like:
