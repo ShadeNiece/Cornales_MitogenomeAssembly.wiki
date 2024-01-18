@@ -93,6 +93,17 @@ export LC_ALL=C
         manifest.conf
 ```
 * I was having issues with my paths and finding executables, so I just put them all in the script.
+* this creates a directory named `initial-mapping-testpool-to-Salpinus-mt_d_results` and in it, there are four other directories:
+```
+[lwy647@login2 initial-mapping-testpool-to-Salpinus-mt_assembly]$ ls
+initial-mapping-testpool-to-Salpinus-mt_d_chkpt
+initial-mapping-testpool-to-Salpinus-mt_d_results
+initial-mapping-testpool-to-Salpinus-mt_d_info
+initial-mapping-testpool-to-Salpinus-mt_d_tmp
+```
+* The newly constructed reference is contained in `initial-mapping-testpool-to-Salpinus-mt_out.maf` in the `initial-mapping-testpool-to-Salpinus-mt_d_results` directory.
 
 
+**5. Baiting and iterative mapping using the MITObim.pl script.**
+`/lustre/isaac/proj/UTK0032/sniece/mitobim/tutorial1/initial-mapping-testpool-to-Salpinus-mt_assembly/initial-mapping-testpool-to-Salpinus-mt_d_results/initial-mapping-testpool-to-Salpinus-mt_out.maf`
 
