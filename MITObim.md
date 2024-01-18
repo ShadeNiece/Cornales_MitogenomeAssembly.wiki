@@ -114,7 +114,7 @@ nano run_mitobim.qsh
 
 ```
 #!/bin/bash
-#SBATCH --job-name=mira_assembly
+#SBATCH --job-name=mitobim
 #SBATCH --nodes=1
 #SBATCH --ntasks=20
 #SBATCH --mem=50G
