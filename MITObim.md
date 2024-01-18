@@ -105,5 +105,17 @@ initial-mapping-testpool-to-Salpinus-mt_d_tmp
 
 
 **5. Baiting and iterative mapping using the MITObim.pl script.**
-`/lustre/isaac/proj/UTK0032/sniece/mitobim/tutorial1/initial-mapping-testpool-to-Salpinus-mt_assembly/initial-mapping-testpool-to-Salpinus-mt_d_results/initial-mapping-testpool-to-Salpinus-mt_out.maf`
+Go back into main `tutorial` directory and create script to run mitobim.
+```
+cd ../../
+nano run_mitobim.qsh
 
+
+/lustre/isaac/proj/UTK0032/sniece/mitobim/MITObim/MITObim.pl \
+-start 1
+-end 10
+-sample testpool
+-ref Salpinus_mt_genome
+-readpool reads.fastq
+-maf /lustre/isaac/proj/UTK0032/sniece/mitobim/tutorial1/initial-mapping-testpool-to-Salpinus-mt_assembly/initial-mapping-testpool-to-Salpinus-mt_d_results/initial-mapping-testpool-to-Salpinus-mt_out.maf &> log
+```
