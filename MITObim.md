@@ -133,3 +133,9 @@ nano run_mitobim.qsh
 -readpool reads.fastq \
 -maf /lustre/isaac/proj/UTK0032/sniece/mitobim/tutorial1/initial-mapping-testpool-to-Salpinus-mt_assembly/initial-mapping-testpool-to-Salpinus-mt_d_results/initial-mapping-testpool-to-Salpinus-mt_out.maf
 ```
+* In the original script, you can put `&> <log file name>` to basically have a log og mitobin's run, but since I ran on slurm, I removed this option since it will be contained in the slurm file anyways.
+* An interaction file will be made for each iteration ran for mitobim. This example had 5, so the final mt genome assembly is contained in the `iteration5` directory.
+
+The final, complete mt genome assembly can be found here:
+```
+cd iteration5/testpool-Salpinus_mt_genome_assembly/testpool-Salpinus_mt_genome_d_results/testpool-Salpinus_mt_genome_out_testpool.unpadded.fasta
