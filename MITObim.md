@@ -24,12 +24,14 @@ export LC_ALL=C #I don't know why I had to do this, but you can set locale expli
 * This should give a list of flags you can use
 
 
-**4. Running [Tutorial I](https://github.com/chrishah/MITObim) to test functionality.**
-Create and move into directory called `tutorial1`
+### Running [Tutorial I](https://github.com/chrishah/MITObim) to test functionality.
+**1. Create and move into directory called `tutorial1`**
 ```
 mkdir tutorial1
 cd tutorial1
 ```
+
+**2. Link reads file and reference mt genome.**
 
 I have MIRA 4 installed, so I followed the mapping assembly step for MIRA versions 4 and newer.
 ```
@@ -39,7 +41,7 @@ ln -s /lustre/isaac/proj/UTK0032/sniece/mitobim/MITObim/testdata1/Salpinus-mt-ge
 * reads.fastq is the actual WGS data from which we are trying to extract mt sequences from
 * reference.fa MUST end in `.fa` because MIRA 4 requires a quality file if ending in `.fasta`
 
-Create a manifest file named `manifest.conf` specifying the parameters for your MIRA assembly.
+**3. Create a manifest file named `manifest.conf` specifying the parameters for your MIRA assembly.**
 ```
 nano manifest.conf
 echo -e "\n#manifest file for basic mapping assembly with illumina data using MIRA 4\n\nproject = initial-mapping-testpool-to-Salpinus-mt\n\njob=genome,mapping,accurate\n\nparameters = -NW:mrnl=0 -AS:nop=1 SOLEXA_SETTINGS -CO:msr=no\n\nreadgroup\nis_reference\ndata = reference.fa\nstrain = Salpinus-mt-genome\n\nreadgroup = reads\ndata = reads.fastq\ntechnology = solexa\nstrain = testpool\n" > manifest.conf
@@ -65,6 +67,32 @@ data = reads.fastq
 technology = solexa
 strain = testpool
 ```
+
+4. Run MIRA 4.
+```
+nano run_mira.qsh
+#!/bin/bash
+#SBATCH --job-name=mira_assembly
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=2:30:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+export PATH=$PATH:/lustre/isaac/proj/UTK0032/sniece/mitobim/mira_4.0.2_linux-gnu_x86_64_static/bin/mirabait
+export PATH=$PATH:/lustre/isaac/proj/UTK0032/sniece/mitobim/mira_4.0.2_linux-gnu_x86_64_static/bin/miraconvert
+export PATH=$PATH:/lustre/isaac/proj/UTK0032/sniece/mitobim/mira_4.0.2_linux-gnu_x86_64_static/bin/miramem
+export PATH=$PATH:/lustre/isaac/proj/UTK0032/sniece/mitobim/mira_4.0.2_linux-gnu_x86_64_static/bin/mira
+export LC_ALL=C
+
+/lustre/isaac/proj/UTK0032/sniece/mitobim/mira_4.0.2_linux-gnu_x86_64_static/bin/mira \
+        manifest.conf
+```
+* I was having issues with my paths and finding executables, so I just put them all in the script.
 
 
 
