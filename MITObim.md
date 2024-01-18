@@ -131,5 +131,5 @@ nano run_mitobim.qsh
 -sample testpool \
 -ref Salpinus_mt_genome \
 -readpool reads.fastq \
--maf /lustre/isaac/proj/UTK0032/sniece/mitobim/tutorial1/initial-mapping-testpool-to-Salpinus-mt_assembly/initial-mapping-testpool-to-Salpinus-mt_d_results/initial-mapping-testpool-to-Salpinus-mt_out.maf &> log
+-maf /lustre/isaac/proj/UTK0032/sniece/mitobim/tutorial1/initial-mapping-testpool-to-Salpinus-mt_assembly/initial-mapping-testpool-to-Salpinus-mt_d_results/initial-mapping-testpool-to-Salpinus-mt_out.maf
 ```
