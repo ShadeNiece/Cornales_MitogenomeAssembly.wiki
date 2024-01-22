@@ -140,3 +140,6 @@ nano run_mitobim.qsh
 The final, complete mt genome assembly can be found here:
 ```
 cd iteration5/testpool-Salpinus_mt_genome_assembly/testpool-Salpinus_mt_genome_d_results/testpool-Salpinus_mt_genome_out_testpool.unpadded.fasta
+
+
+* IMPORTANT NOTE: The documentation says you can use PacBio reads but when I dove deeper into the MIRA documentation, it basically said that MIRA isn't optimized for PacBio reads but you could still try at your own discretion. I tried running and it failed due to reads being too long. I've stopped here for this for now at least...
