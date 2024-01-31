@@ -1,5 +1,5 @@
-# OATK (version 1.0): Organelle Genome Assembly from HiFi Reads
-I'm using Trinity's PacBio HiFi reads for the Cornus Florida 'Cherokee Brave' genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
+# OATK: Cornus florida 'Cherokee Brave'
+I'm using Trinity's PacBio HiFi reads for the C. florida 'Cherokee Brave' genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
 * Trinity's raw data: CherBrave_Run1_m64310e_211208_183918.fastq.gz, CherBrave_Run2_m54334Ue_211217_062947.fastq.gz, CherBrave_Run3_m54334Ue_220211_075016.fastq.gz
 * 28X coverage (More info about the coverage of not only CherBrave, but AppSpring & Kousa K2 can be found [here](https://docs.google.com/spreadsheets/d/1vtvvffTnuX6rV5seVzqqFHjcfsohJT1HKr2yktmrNtM/edit#gid=994793508))
 * OATK GitHub documentation can be found [here](https://github.com/c-zhou/oatk#)
@@ -101,3 +101,53 @@ echo "Starting Step 3-Plastid Genome Extraction" \
 ```
 sbatch run_oatk_plastid.qsh
 ```
+
+# OATK: Cornus florida 'Appalachian Sping'
+I'm using Trinity's PacBio HiFi reads for the C. florida 'Appalachian Spring' genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
+```
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/AppSpring_mtgenome
+```
+
+```
+nano run_oatk.qsh
+```
+
+```
+#!/bin/bash
+#SBATCH --job-name=oatk_AppSpring
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=150G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=2:30:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+echo "Starting Step 1-HiFi Read Assembly" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/syncasm \
+        -k 1001 \
+        -c 95 \
+        -t 20 \
+        -o cf_AppSpring_c95 \
+        /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/raw_data/AppSpring_HiFi/*.fastq.gz \
+&& \
+echo "Starting Step 2-HMM Annotation" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/hmm_annotation \
+        -t 20 \
+        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/hmmer-3.4/src/nhmmscan \
+        -o cf_AppSpring_c95.annot_mito.txt \
+        /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/OatkDB/v20230921/embryophyta_mito.fam \
+        cf_AppSpring_c95.utg.final.gfa \
+&& \
+echo "Starting Step 3-Mitochondrial Genome Extraction" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/pathfinder \
+        -m cf_AppSpring_c95.annot_mito.txt \
+        -o cf_AppSpring_c95 \
+        cf_AppSpring_c95.utg.final.gfa
+```
+* -c 95 because the combined diploid coverage was 19.1 so 5 times that is ~95
