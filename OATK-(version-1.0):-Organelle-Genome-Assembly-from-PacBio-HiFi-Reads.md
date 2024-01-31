@@ -109,7 +109,7 @@ cd /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtge
 ```
 
 ```
-nano run_oatk.qsh
+nano run_oatk_c95.qsh
 ```
 
 ```
@@ -151,7 +151,7 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
         cf_AppSpring_c95.utg.final.gfa
 ```
 * -c 95 because the combined diploid coverage was 19.1 so 5 times that is ~95
-
+* All output files were moved to the directory, `c95_output`
 
 # OATK: Cornus kousa K2
 I'm using Trinity's PacBio HiFi reads for the C. kousa K2 genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
