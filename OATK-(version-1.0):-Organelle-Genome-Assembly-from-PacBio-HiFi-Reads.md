@@ -258,3 +258,53 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
 ```
 * -c 180 because the combined diploid coverage was 36.3 times 5 was ~180.
 * Memory was increased for this compared to Cherokee Brave and Appalachian Spring due to running out of memory when set to 150GB.
+
+
+### Run OATK with syncmer coverage of 360
+```
+cd /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/KousaK2_mtgenome
+```
+
+```
+nano run_oatk.qsh
+```
+
+```
+#!/bin/bash
+#SBATCH --job-name=oatk_KousaK2
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=500G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus-bigmem
+#SBATCH --qos=campus-bigmem
+#SBATCH --time=24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+echo "Starting Step 1-HiFi Read Assembly" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/syncasm \
+        -k 1001 \
+        -c 360 \
+        -t 20 \
+        -o ck_KousaK2_c360 \
+        /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/raw_data/KousaK2_HiFi/*.fastq.gz \
+&& \
+echo "Starting Step 2-HMM Annotation" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/hmm_annotation \
+        -t 20 \
+        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/hmmer-3.4/src/nhmmscan \
+        -o ck_KousaK2_c360.annot_mito.txt \
+        /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/OatkDB/v20230921/embryophyta_mito.fam \
+        ck_KousaK2_c360.utg.final.gfa \
+&& \
+echo "Starting Step 3-Mitochondrial Genome Extraction" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/pathfinder \
+        -m ck_KousaK2_c360.annot_mito.txt \
+        -o ck_KousaK2_c360 \
+        ck_KousaK2_c360.utg.final.gfa
+```
+* -c 360 because the combined diploid coverage was 36.3 times 10 was ~360.
