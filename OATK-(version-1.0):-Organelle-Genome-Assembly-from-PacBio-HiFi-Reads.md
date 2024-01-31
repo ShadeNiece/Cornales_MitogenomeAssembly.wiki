@@ -7,7 +7,7 @@ I'm using Trinity's PacBio HiFi reads for the C. florida 'Cherokee Brave' genome
 * Path to working directory: `/lustre/isaac/proj/UTK0032/sniece`
 * `run_oatk.qsh`
 
-
+### Run OATK
 ```
 #!/bin/bash
 #SBATCH --job-name=oatk
@@ -104,6 +104,9 @@ sbatch run_oatk_plastid.qsh
 
 # OATK: Cornus florida 'Appalachian Sping'
 I'm using Trinity's PacBio HiFi reads for the C. florida 'Appalachian Spring' genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
+
+
+### Run OATK with syncmer coverage of 95
 ```
 cd /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/AppSpring_mtgenome
 ```
@@ -154,8 +157,10 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
 * All output files were moved to the directory, `c95_output`
 
 
+### Run OATK with syncmer coverage of 190
+
 ```
-nano run_oatk_c95.qsh
+nano run_oatk_c190.qsh
 ```
 
 ```
@@ -196,11 +201,15 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
         -o cf_AppSpring_c190 \
         cf_AppSpring_c190.utg.final.gfa
 ```
-* -c 95 because the combined diploid coverage was 19.1 so 10 times that is ~190
+* -c 190 because the combined diploid coverage was 19.1 so 10 times that is ~190
 * All output files were moved to the directory, `c190_output`
+
 
 # OATK: Cornus kousa K2
 I'm using Trinity's PacBio HiFi reads for the C. kousa K2 genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
+
+
+### Run OATK with syncmer coverage of 180
 ```
 cd /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/KousaK2_mtgenome
 ```
