@@ -153,6 +153,52 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
 * -c 95 because the combined diploid coverage was 19.1 so 5 times that is ~95
 * All output files were moved to the directory, `c95_output`
 
+
+```
+nano run_oatk_c95.qsh
+```
+
+```
+#!/bin/bash
+#SBATCH --job-name=oatk_AppSpring
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=150G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=2:30:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+echo "Starting Step 1-HiFi Read Assembly" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/syncasm \
+        -k 1001 \
+        -c 190 \
+        -t 20 \
+        -o cf_AppSpring_c190 \
+        /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/raw_data/AppSpring_HiFi/*.fastq.gz \
+&& \
+echo "Starting Step 2-HMM Annotation" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/hmm_annotation \
+        -t 20 \
+        --nhmmscan /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/hmmer-3.4/src/nhmmscan \
+        -o cf_AppSpring_c190.annot_mito.txt \
+        /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/OatkDB/v20230921/embryophyta_mito.fam \
+        cf_AppSpring_c190.utg.final.gfa \
+&& \
+echo "Starting Step 3-Mitochondrial Genome Extraction" \
+&& \
+/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/pathfinder \
+        -m cf_AppSpring_c190.annot_mito.txt \
+        -o cf_AppSpring_c190 \
+        cf_AppSpring_c190.utg.final.gfa
+```
+* -c 95 because the combined diploid coverage was 19.1 so 10 times that is ~190
+* All output files were moved to the directory, `c190_output`
+
 # OATK: Cornus kousa K2
 I'm using Trinity's PacBio HiFi reads for the C. kousa K2 genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
 ```
