@@ -308,3 +308,9 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
         ck_KousaK2_c360.utg.final.gfa
 ```
 * -c 360 because the combined diploid coverage was 36.3 times 10 was ~360.
+
+
+# Run minimap2 (version 2.17)
+```
+conda create -n minimap2 -c bioconda minimap2
+```
