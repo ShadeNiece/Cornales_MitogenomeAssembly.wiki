@@ -332,15 +332,15 @@ nano run_minimap2_alignment.qsh
 eval "$(conda shell.bash hook)"
 conda activate minimap2
 
-mitochondrial_genome=/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/raw_data/AppSpring_HiFi  CherBrave_HiFi  KousaK2_HiFi  
-AppSpring_=(FA-AM46-male-version-T-A.hic.hap1.p_ctg.fa)
-hap1_cp_out=$(basename $hap1_in | sed 's/.fa/.cp_alignments.paf/')
+mitochondrial_genome=/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/raw_data/Rhododendron_mt_genome_CM024966.fasta
+AppSpring_in=/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/2_gfa2fasta/cf_AppSpring_c95.utg.final.fasta
+AppSpring_mapped_mt_out=$(basename $AppSpring_in | sed 's/.fasta/.mt_alignments.paf/')
 
 # Mitochondrial alignments
 minimap2 \
         -t 20 \
         -x asm5 \
-        $hap1_in \
+        $AppSpring_in \
         $mitochondrial_genome \
-        > $hap1_cp_out
+        > $AppSpring_mapped_mt_out
 ```
