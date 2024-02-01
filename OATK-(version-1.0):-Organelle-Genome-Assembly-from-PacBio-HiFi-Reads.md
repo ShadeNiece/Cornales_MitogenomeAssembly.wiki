@@ -329,6 +329,17 @@ nano run_minimap2_alignment.qsh
 ```
 
 ```
+#!/bin/bash
+#SBATCH --job-name=oatk_AppSpring
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=150G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=2:30:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
 eval "$(conda shell.bash hook)"
 conda activate minimap2
 
