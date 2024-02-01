@@ -309,8 +309,38 @@ echo "Starting Step 3-Mitochondrial Genome Extraction" \
 ```
 * -c 360 because the combined diploid coverage was 36.3 times 10 was ~360.
 
+# Convert final mt genome gfa to fasta
+```
+#convert gfa to fasta
+awk '/^S{print ">"$2;print $3}' \
+<filename>.gfa \
+> <filename>.fasta
+```
+
 
 # Run minimap2 (version 2.17)
 ```
 conda create -n minimap2 -c bioconda minimap2
+```
+
+
+```
+nano run_minimap2_alignment.qsh
+```
+
+```
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+
+mitochondrial_genome=/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/raw_data/AppSpring_HiFi  CherBrave_HiFi  KousaK2_HiFi  
+AppSpring_=(FA-AM46-male-version-T-A.hic.hap1.p_ctg.fa)
+hap1_cp_out=$(basename $hap1_in | sed 's/.fa/.cp_alignments.paf/')
+
+# Mitochondrial alignments
+minimap2 \
+        -t 20 \
+        -x asm5 \
+        $hap1_in \
+        $mitochondrial_genome \
+        > $hap1_cp_out
 ```
