@@ -102,6 +102,12 @@ echo "Starting Step 3-Plastid Genome Extraction" \
 sbatch run_oatk_plastid.qsh
 ```
 
+
+You can count the number of unique annotated mt gene in your assembly by running:
+```
+awk '!/^#/ {print $1}' cf_cher_brave.annot_mito.txt | sort | uniq -c | wc -l
+```
+
 # OATK: Cornus florida 'Appalachian Sping'
 I'm using Trinity's PacBio HiFi reads for the C. florida 'Appalachian Spring' genome assembly in order to mine out mitochondrial DNA and assemble a mitochondrial genome.
 
