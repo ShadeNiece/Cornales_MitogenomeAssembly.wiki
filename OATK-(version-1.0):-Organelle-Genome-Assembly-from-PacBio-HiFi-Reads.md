@@ -402,7 +402,7 @@ done
 bash count_aligned_unitigs.sh
 ```
 
-This then created a .txt file for every mapped mt genome, listing the mapped unitigs and how many of each mapped to their respective reference mt genome. Here's an examples of one of the Rhododendron mappings:
+This then created a .txt file for every mapped mt genome, listing the mapped unitigs and how many of each mapped to their respective reference mt genome. Here's an example of the Rhododendron_CM024966 mapping:
 
 ```
       2 u0
