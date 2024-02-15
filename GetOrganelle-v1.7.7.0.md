@@ -44,12 +44,42 @@ nano run_getorganelle.qsh
 get_organelle_from_assembly.py \
         -F embplant_mt \
         -g cf_cher_brave.utg.final.gfa \
-        -o getorganelle_output \
-        -t 30 \
-        --verbose
+        -o getorganelle_CherBrave_output \
+        -t 30
 ```
 * `-g` input graph must be FASTG or GFA formatted assembly graph file (I'm using my uncleaned OATK assembly for CherBrave & AppSpring)
 * `-F` organelle_type i.e. embplant_pt or embplant_mt
 * `-o` output directory
 * `-t` maximum threads to use
 * `--verbose` enable verbose running log_handler
+
+3. Make script to run GetOrganelle on AppSpring
+```
+nano run_getorganelle.qsh
+```
+
+```
+#!/bin/bash
+#SBATCH --job-name=getorganelle_AppSpring
+#SBATCH --nodes=1
+#SBATCH --ntasks=30
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=5:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+get_organelle_from_assembly.py \
+        -F embplant_mt \
+        -g cf_AppSpring_c95.utg.final.gfa \
+        -o getorganelle_AppSpring_output \
+        -t 30
+```
+
+## 3. Copy to desktop to view in bandage
+In personal terminal:
+```
+scp -r 'lwy647@login.isaac.utk.edu:/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/getorganelle/*_output' .
+```
