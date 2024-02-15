@@ -17,13 +17,13 @@ The database will be located at `~/.GetOrganelle` by default
 ## 2. Run GetOrganelle starting with OATK assembly
 GetOrganelle has a function that allows you to use assemblies that were made from long read assemblers (such as OATK in my case) as that input to run the `get_organelle_from_assembly.py` script.
 
-1. Symbolically link the CherBrave and AppSpring OATK final mitochondrial assemblies (these are the unclean versions-I want to see how the unclean assemblies do with GetOrganelle first)
+### 1. Symbolically link the CherBrave and AppSpring OATK final mitochondrial assemblies (these are the unclean versions-I want to see how the unclean assemblies do with GetOrganelle first)
 ```
 ln -s /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/CherBrave_mtgenome/oatk/oatk_runs/run_c140/cf_cher_brave.utg.final.gfa
 ln -s /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/AppSpring_mtgenome/c95_output/cf_AppSpring_c95.utg.final.gfa
 ```
 
-2. Make script to run GetOrganelle on CherBrave
+### 2. Make script to run GetOrganelle on CherBrave
 ```
 nano run_getorganelle.qsh
 ```
@@ -53,7 +53,7 @@ get_organelle_from_assembly.py \
 * `-t` maximum threads to use
 * `--verbose` enable verbose running log_handler
 
-3. Make script to run GetOrganelle on AppSpring
+### 3. Make script to run GetOrganelle on AppSpring
 ```
 nano run_getorganelle.qsh
 ```
@@ -83,3 +83,13 @@ In personal terminal:
 ```
 scp -r 'lwy647@login.isaac.utk.edu:/lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/getorganelle/*_output' .
 ```
+
+## 4. Run GetOrganelle starting with Cornales genome skimming WGS reads
+### 1. Download SRA Toolkit
+```
+cd /lustre/isaac/proj/UTK0032/sniece/2023_SFRA_cornales_mtgenomes/reference_mtgenomes/analysis/getorganelle/1_sra_retrieval
+conda create -n sra-tools -c bioconda sra-tools
+conda activate sra-tools
+```
+
+### 2. Prefetch & faster dump
