@@ -1,5 +1,6 @@
 # Run GetOrganelle
 ## Install GetOrganelle
 ```
-conda
+conda create -n getorganelle -c bioconda getorganelle
+conda activate getorganelle
 ```
