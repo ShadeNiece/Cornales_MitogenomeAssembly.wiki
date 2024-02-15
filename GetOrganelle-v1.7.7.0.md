@@ -45,7 +45,7 @@ get_organelle_from_assembly.py \
         -F embplant_mt \
         -g cf_cher_brave.utg.final.gfa \
         -o getorganelle_output \
-        -t 30\
+        -t 30 \
         --verbose
 ```
 * `-g` input graph must be FASTG or GFA formatted assembly graph file (I'm using my uncleaned OATK assembly for CherBrave & AppSpring)
