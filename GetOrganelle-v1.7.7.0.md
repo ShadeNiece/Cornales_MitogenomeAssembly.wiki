@@ -93,3 +93,6 @@ conda activate sra-tools
 ```
 
 ### 2. Prefetch & faster dump
+```
+prefetch ERR5555092
+```
